@@ -5446,8 +5446,8 @@
         + '<h1 class="fin-auth-title">مولد القوائم المالية</h1>'
         + '<p class="fin-auth-desc">الميزانية العمومية، قائمة الدخل، قائمة التغير في حقوق الملكية والتصدير — قوائمك المالية جاهزة في دقائق.</p>'
         + '<button type="button" class="fin-btn" id="finLoginBtn"><span class="fin-g-dot"></span>تسجيل الدخول بواسطة Google</button>'
-        + '<p class="fin-auth-note">تسجّل الدخول أولاً، ثم تتوفر لك محاولة مجانية قبل الاشتراك.</p>'
-        + '<p class="fin-auth-privacy">بتسجيل الدخول توافق على حفظ بياناتك الأساسية (الاسم والإيميل ورقم الهاتف إن أدخلته) لدى مالك الموقع لغرض إدارة الاشتراك والتواصل.</p>'
+        + '<p class="fin-auth-note">سجّل الدخول واستخدم الموقع مجاناً وبدون حدود.</p>'
+        + '<p class="fin-auth-privacy">بتسجيل الدخول توافق على حفظ بياناتك الأساسية (الاسم والإيميل ورقم الهاتف إن أدخلته) لدى مالك الموقع لغرض التواصل.</p>'
         + '<p class="fin-auth-err" id="finLoginErr" style="display:none"></p>'
         + '</div>';
     document.body.appendChild(gateEl);
@@ -5468,7 +5468,7 @@
         m.innerHTML = ''
             + '<div class="fin-auth-card">'
             + '<h2 style="font-size:18px;font-weight:900;margin:0 0 8px;color:#0c2942">رقم هاتفك (اختياري)</h2>'
-            + '<p class="fin-auth-desc" style="margin-bottom:16px">يُستخدم فقط للتواصل معك بخصوص تفعيل الاشتراك.</p>'
+            + '<p class="fin-auth-desc" style="margin-bottom:16px">يُستخدم فقط للتواصل معك عند الحاجة.</p>'
             + '<input type="tel" id="finPhoneInput" class="fin-input" style="margin-top:0" placeholder="مثال: 60085043">'
             + '<button type="button" class="fin-btn fin-btn-dark" id="finPhoneSave" style="margin-top:12px">حفظ</button>'
             + '<button type="button" class="fin-link-btn" id="finPhoneSkip">تخطي الآن</button>'
@@ -5492,7 +5492,7 @@
     }
 
     /* ---------- نافذة الاشتراك ---------- */
-    function openPaywall() {
+    function openPaywall() { return;
         if (document.getElementById('finPayModal')) return;
         var name = currentUser && currentUser.displayName ? currentUser.displayName : '';
         var email = currentUser && currentUser.email ? currentUser.email : '';
@@ -5550,7 +5550,7 @@
     }
 
     /* ---------- عدّاد الاستخدام المجاني ---------- */
-    function tryConsume() {
+    function tryConsume() { return true;
         if (!currentUser || subscribed) return true;
         var current = Number(store(countKey(currentUser.uid)) || 0);
         if (current < FREE_USES) {
